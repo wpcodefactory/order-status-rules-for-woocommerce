@@ -41,6 +41,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Crons' ) ) :
 					add_action( 'init', array( $this, 'unschedule_cron' ) );
 				}
 			}
+			register_deactivation_hook( ALG_WC_ORDER_STATUS_RULES_FILE, array( $this, 'unschedule_cron' ) );
 		}
 
 		/**
@@ -52,7 +53,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Crons' ) ) :
 		 * @todo (desc) `update_option( 'alg_wc_order_status_rules_process_rules_cron_time', time() );`
 		 */
 		public function process_rules_cron() {
-			alg_wc_order_status_rules()->core->process_rules( false );
+			$core         = alg_wc_order_status_rules()->core;
+			$core->source = 'cron';
+			$core->process_rules( false );
+			$core->source = 'status';
 		}
 
 		/**

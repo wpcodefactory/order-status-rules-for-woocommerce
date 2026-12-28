@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Scheduled & Automatic Order Status Controller for WooCommerce 3.9.6\n"
+"Project-Id-Version: Scheduled & Automatic Order Status Controller for WooCommerce 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/order-status-rules-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T09:24:36+00:00\n"
+"POT-Creation-Date: 2026-12-28T10:41:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: order-status-rules-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: order-status-rules-for-woocommerce.php
-#: includes/class-alg-wc-order-status-rules.php:235
+#: includes/class-alg-wc-order-status-rules.php:247
 msgid "Scheduled & Automatic Order Status Controller for WooCommerce"
 msgstr ""
 
@@ -27,7 +27,6 @@ msgstr ""
 
 #. Description of the plugin
 #: order-status-rules-for-woocommerce.php
-#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:53
 msgid "Automate WooCommerce order statuses. Beautifully."
 msgstr ""
 
@@ -41,119 +40,358 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:90
+msgid "Right away"
+msgstr ""
+
+#. Translators: %s: Number of seconds.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:95
+#, php-format
+msgid "After %s second"
+msgid_plural "After %s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of minutes.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:99
+#, php-format
+msgid "After %s minute"
+msgid_plural "After %s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of days.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:103
+#, php-format
+msgid "After %s day"
+msgid_plural "After %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of weeks.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:107
+#, php-format
+msgid "After %s week"
+msgid_plural "After %s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of hours.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:111
+#, php-format
+msgid "After %s hour"
+msgid_plural "After %s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:130
+msgid "The plugin is off below, so no rule runs by itself."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:132
+msgid "Background runs are off, so rules with a waiting time do not run by themselves. Turn on \"Use WP cron\" or \"Use Action Scheduler\" in the \"Advanced\" section."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:134
+msgid "WP cron is turned off on your site (DISABLE_WP_CRON). Rules with a waiting time run only if your server calls wp-cron.php."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:150
+msgid "No run yet."
+msgstr ""
+
+#. Translators: %1$s: Date and time, %2$s: E.g., "3 orders changed".
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:154
+#, php-format
+msgid "Last run: %1$s, %2$s."
+msgstr ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:158
+#, php-format
+msgid "%s order changed"
+msgid_plural "%s orders changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:186
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:200
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:350
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:446
+#: includes/settings/class-alg-wc-order-status-rules-settings-section.php:191
+#: includes/settings/class-alg-wc-order-status-rules-settings-section.php:193
+msgid "Rule"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:187
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:212
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:447
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:144
+msgid "Status from"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:188
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:213
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:448
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:152
+msgid "Status to"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:189
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:219
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:432
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:454
+msgid "When"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:190
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:223
+msgid "State"
+msgstr ""
+
+#. Translators: %d: Rule ID.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:205
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:284
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:355
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:38
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:122
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:301
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:513
+#, php-format
+msgid "Rule #%d"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:216
+msgid "This status no longer exists, so the rule does not run."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:221
+msgid "Not set up yet"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:223
+msgid "On"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:223
+msgid "Off"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:229
+msgid "Add rule"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:249
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:483
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:279
+msgid "Checking orders..."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:279
+msgid "The orders could not be checked. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:279
+msgid "Show matching orders"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:280
+msgid "Shows which orders this rule would change with its saved settings. Nothing is changed."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:396
+msgid "Save the rule first."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:401
+msgid "The \"Status to\" of this rule no longer exists, so the rule does not run. Please choose another status."
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:415
+msgid "No order matches this rule now."
+msgstr ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:418
+#, php-format
+msgid "%s order matches this rule."
+msgid_plural "%s orders match this rule."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:423
+#, php-format
+msgid "%s would change on the next run."
+msgid_plural "%s would change on the next run."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:430
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:452
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:445
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:240
+msgid "Order"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:431
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:453
+msgid "Status"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:437
+msgid "On the next run"
+msgstr ""
+
+#. Translators: %s: Human-readable time difference.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:440
+#, php-format
+msgid "In %s"
+msgstr ""
+
+#. Translators: %d: Rule ID.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:447
+#, php-format
+msgid "Rule #%d changes this order first"
+msgstr ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:462
+#, php-format
+msgid "And %s more order."
+msgid_plural "And %s more orders."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of orders.
+#: includes/class-alg-wc-order-status-rules-admin-rules.php:472
+#, php-format
+msgid "Only the newest %s orders were checked."
+msgstr ""
+
 #: includes/class-alg-wc-order-status-rules-admin.php:88
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:354
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:420
 msgid "Guest"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:108
+#: includes/class-alg-wc-order-status-rules-admin.php:112
 msgid "Order Status History"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:131
+#: includes/class-alg-wc-order-status-rules-admin.php:137
 msgid "No data."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:140
+#: includes/class-alg-wc-order-status-rules-admin.php:146
 msgid "Nr."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:141
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:130
+#: includes/class-alg-wc-order-status-rules-admin.php:147
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:444
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:192
 msgid "Time"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:142
+#: includes/class-alg-wc-order-status-rules-admin.php:148
 msgid "From"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:143
+#: includes/class-alg-wc-order-status-rules-admin.php:149
 msgid "To"
 msgstr ""
 
 #. Translators: %s: Rule ID.
-#: includes/class-alg-wc-order-status-rules-admin.php:188
-#: includes/class-alg-wc-order-status-rules-core.php:762
+#: includes/class-alg-wc-order-status-rules-admin.php:176
+#: includes/class-alg-wc-order-status-rules-core.php:1006
+#, php-format
 msgid "Rule #%s"
 msgstr ""
 
 #. Translators: %1$s: Status name, %2$s: Status name, %3$s: Rule name, %4$s: Date and time, %5$s: Time difference text.
-#: includes/class-alg-wc-order-status-rules-admin.php:200
+#: includes/class-alg-wc-order-status-rules-admin.php:188
+#, php-format
 msgid "Status scheduled to be updated from %1$s to %2$s (%3$s) on %4$s (i.e., %5$s)."
 msgstr ""
 
 #. Translators: %s: Time difference.
-#: includes/class-alg-wc-order-status-rules-admin.php:209
+#: includes/class-alg-wc-order-status-rules-admin.php:197
+#, php-format
 msgid "in %s"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:212
+#: includes/class-alg-wc-order-status-rules-admin.php:200
 msgid "now"
 msgstr ""
 
 #. Translators: %s: Date and time.
 #. Translators: %s: Time.
-#: includes/class-alg-wc-order-status-rules-admin.php:217
+#: includes/class-alg-wc-order-status-rules-admin.php:205
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:157
+#, php-format
 msgid "Current time is %s."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:227
+#: includes/class-alg-wc-order-status-rules-admin.php:215
 msgid "No order status rules are scheduled to be applied for the current order."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:236
+#: includes/class-alg-wc-order-status-rules-admin.php:224
 msgid "Although the current order status does not match the last record in the order history, it will be used anyway."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:239
+#: includes/class-alg-wc-order-status-rules-admin.php:227
 msgid "The current order status does not match the last record in the order history! Order status rules will not be applied!"
 msgstr ""
 
 #. Translators: %1$s: Option name, %2$s: Section link.
-#: includes/class-alg-wc-order-status-rules-admin.php:243
+#: includes/class-alg-wc-order-status-rules-admin.php:231
+#, php-format
 msgid "To change this behaviour, please check the \"%1$s\" option in the %2$s section."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:244
-msgid "On non-matching order status"
+#: includes/class-alg-wc-order-status-rules-admin.php:232
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:285
+msgid "Non-matching order status"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-admin.php:246
+#: includes/class-alg-wc-order-status-rules-admin.php:234
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:33
 msgid "Advanced"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:35
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:229
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:243
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:291
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:305
 msgid "Minimum amount"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:36
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:262
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:276
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:324
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:338
 msgid "Maximum amount"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:37
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:295
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:357
 msgid "Minimum quantity"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:38
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:312
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:374
 msgid "Maximum quantity"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:39
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:362
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:424
 msgid "Payment gateways"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:40
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:381
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:443
 msgid "Shipping methods"
 msgstr ""
 
@@ -166,159 +404,185 @@ msgid "Shipping country"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:43
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:509
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:571
 msgid "Products"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:44
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:545
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:607
 msgid "Product categories"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:45
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:577
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:639
 msgid "Product tags"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:46
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:609
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:671
 msgid "Product stock status"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:47
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:664
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:726
 msgid "Coupons"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:48
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:718
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:780
 msgid "Billing emails"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:49
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:736
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:798
 msgid "User roles"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:50
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:755
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:817
 msgid "Users"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:51
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:778
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:787
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:840
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:849
 msgid "Paying customer"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:52
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:885
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:947
 msgid "Meta"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:53
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:832
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:894
 msgid "Date created before"
 msgstr ""
 
 #: includes/class-alg-wc-order-status-rules-conditions.php:54
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:848
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:910
 msgid "Date created after"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:193
+#: includes/class-alg-wc-order-status-rules-core.php:203
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:105
 msgid "WooCommerce Order Statuses"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:194
+#: includes/class-alg-wc-order-status-rules-core.php:204
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:106
 msgid "WooCommerce Subscription Statuses"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:351
-#: includes/class-alg-wc-order-status-rules-core.php:366
+#: includes/class-alg-wc-order-status-rules-core.php:414
+#: includes/class-alg-wc-order-status-rules-core.php:435
 msgid "\"Run all rules now\" tool executed."
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:638
+#. Translators: %d: Number of orders.
+#: includes/class-alg-wc-order-status-rules-core.php:417
+#, php-format
+msgid "%d order changed."
+msgid_plural "%d orders changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-alg-wc-order-status-rules-core.php:734
 msgid "Process rules: Started"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:639
+#: includes/class-alg-wc-order-status-rules-core.php:735
 msgid "manual"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:667
+#: includes/class-alg-wc-order-status-rules-core.php:764
 msgid "Process rules: Maximum number of updated orders reached"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-core.php:678
+#. Translators: %1$s: Order ID, %2$s: Error message.
+#: includes/class-alg-wc-order-status-rules-core.php:777
+#: includes/pro/class-alg-wc-order-status-rules-pro-run.php:156
+#, php-format
+msgid "Process rules: Order #%1$s: Error: %2$s"
+msgstr ""
+
+#: includes/class-alg-wc-order-status-rules-core.php:796
 msgid "Process rules: Finished"
 msgstr ""
 
 #. Translators: %s: Order ID.
-#: includes/class-alg-wc-order-status-rules-core.php:710
+#: includes/class-alg-wc-order-status-rules-core.php:948
+#, php-format
 msgid "Process rules: Order #%s"
 msgstr ""
 
 #. Translators: %s: Order ID.
-#: includes/class-alg-wc-order-status-rules-core.php:725
+#: includes/class-alg-wc-order-status-rules-core.php:963
+#, php-format
 msgid "Process rules: Skipping order #%s"
 msgstr ""
 
+#. Translators: %1$s: Order ID, %2$s: Order status, %3$s: Rule ID.
+#: includes/class-alg-wc-order-status-rules-core.php:989
+#, php-format
+msgid "Process rules: Order #%1$s: Status %2$s of rule #%3$s does not exist"
+msgstr ""
+
 #. Translators: %s: Rule title.
-#: includes/class-alg-wc-order-status-rules-core.php:773
+#: includes/class-alg-wc-order-status-rules-core.php:1017
+#, php-format
 msgid "Status updated by \"Order Status Rules for WooCommerce\" plugin (%s)."
 msgstr ""
 
 #. Translators: %1$s: Order ID, %2$s: Order status, %3$s: Order status, %4$s: Rule title.
-#: includes/class-alg-wc-order-status-rules-core.php:788
+#: includes/class-alg-wc-order-status-rules-core.php:1032
+#, php-format
 msgid "Process rules: Order #%1$s: from %2$s to %3$s (%4$s)"
 msgstr ""
 
 #. Translators: %s: Order ID.
-#: includes/class-alg-wc-order-status-rules-core.php:805
+#: includes/class-alg-wc-order-status-rules-core.php:1049
+#, php-format
 msgid "Process rules: Order #%s: No order status change history found"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:69
+#: includes/class-alg-wc-order-status-rules-crons.php:73
 msgid "Once every minute"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:70
+#: includes/class-alg-wc-order-status-rules-crons.php:74
 msgid "Once every 15 minutes"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:71
+#: includes/class-alg-wc-order-status-rules-crons.php:75
 msgid "Once every 30 minutes"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:72
+#: includes/class-alg-wc-order-status-rules-crons.php:76
 msgid "Once hourly"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:73
+#: includes/class-alg-wc-order-status-rules-crons.php:77
 msgid "Twice daily"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:74
+#: includes/class-alg-wc-order-status-rules-crons.php:78
 msgid "Once daily"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:75
+#: includes/class-alg-wc-order-status-rules-crons.php:79
 msgid "Once weekly"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:96
+#: includes/class-alg-wc-order-status-rules-crons.php:100
 msgid "Once Every Minute"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:100
+#: includes/class-alg-wc-order-status-rules-crons.php:104
 msgid "Once Every 15 Minutes"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules-crons.php:104
+#: includes/class-alg-wc-order-status-rules-crons.php:108
 msgid "Once Every 30 Minutes"
 msgstr ""
 
@@ -327,18 +591,359 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules.php:186
+#: includes/class-alg-wc-order-status-rules.php:198
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules.php:191
+#: includes/class-alg-wc-order-status-rules.php:203
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-order-status-rules.php:234
-#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:51
+#: includes/class-alg-wc-order-status-rules.php:246
+#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:64
 #: includes/settings/class-alg-wc-settings-order-status-rules.php:33
 msgid "Order Status Rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:262
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:137
+msgid "Status change"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:263
+msgid "Background run"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:264
+msgid "Run now tool"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:265
+msgid "Run by URL"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:266
+msgid "Order page opened"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:267
+msgid "Chosen orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:313
+msgid "The order is back in its old status. The customer got no email, and the rule will not change this order again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:314
+msgid "Not undone: the status of this order was changed again after the rule."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:315
+msgid "Not undone: the order or its old status no longer exists."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:352
+msgid "All rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:358
+msgid "Order ID"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:360
+msgid "Filter"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:362
+msgid "Export CSV"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:366
+msgid "Nothing here yet. Each status change that a rule makes will be listed here."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:374
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:393
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:397
+msgid "Undo"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:395
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:575
+msgid "Undone"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:407
+msgid "Newer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:410
+msgid "Older"
+msgstr ""
+
+#. Translators: %1$d: Page number, %2$d: Number of pages.
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:413
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:449
+msgid "Started by"
+msgstr ""
+
+#. Translators: %s: Rule title.
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:536
+#, php-format
+msgid "Status change undone (%s)."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-log.php:581
+msgid "Yes"
+msgstr ""
+
+#. Translators: %1$s: Waiting time, e.g., "After 2 days", %2$s: Field name.
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:282
+#, php-format
+msgid "Before the date in \"%2$s\" (time trigger: %1$s)"
+msgstr ""
+
+#. Translators: %1$s: Waiting time, e.g., "After 2 days", %2$s: Field name.
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:284
+#, php-format
+msgid "%1$s, counted from the date in \"%2$s\""
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:307
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:210
+msgid "second(s)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:308
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:211
+msgid "minute(s)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:309
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:212
+msgid "hour(s)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:310
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:213
+msgid "day(s)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-rules.php:311
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:214
+msgid "week(s)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-run.php:73
+msgid "Run order status rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-run.php:74
+msgid "Run order status rules, skip the waiting time"
+msgstr ""
+
+#. Translators: %s: Number of orders.
+#: includes/pro/class-alg-wc-order-status-rules-pro-run.php:191
+#, php-format
+msgid "Order status rules changed %s order."
+msgid_plural "Order status rules changed %s orders."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Number of orders.
+#: includes/pro/class-alg-wc-order-status-rules-pro-run.php:198
+#, php-format
+msgid "%s order was not changed: no enabled rule matches it now."
+msgid_plural "%s orders were not changed: no enabled rule matches them now."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:115
+msgid "Also from"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:116
+msgid "More statuses for the same rule."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:116
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:247
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:294
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:327
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:360
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:377
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:427
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:446
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:503
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:522
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:574
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:610
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:642
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:674
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:784
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:801
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:820
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:897
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:913
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:951
+msgid "Ignored if empty."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:131
+msgid "Start counting from"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:138
+msgid "Date in an order field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:139
+msgid "Date in an order item field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:140
+msgid "Date in a product field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:144
+msgid "Field name"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:145
+msgid "The meta key, for example the name of your Advanced Custom Fields field. Orders without a date in this field are not changed."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:152
+msgid "Before or after"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:153
+msgid "A date without a time starts at midnight. \"Skip days\" and \"Skip dates\" work only with \"After the date\"."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:159
+msgid "After the date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:160
+msgid "Before the date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:164
+msgid "Dates like 03/04/2026"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:170
+msgid "Day first (3 April)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:171
+msgid "Month first (March 4)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:175
+msgid "Several dates in one order"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:181
+msgid "Use the latest date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:182
+msgid "Use the earliest date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:211
+msgid "Email and Order Note"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:216
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:393
+msgid "No customer email"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:217
+msgid "Do not send the WooCommerce status email to the customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:218
+msgid "Emails to you are still sent."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:224
+msgid "Order note"
+msgstr ""
+
+#. Translators: %s: Placeholder list.
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:227
+#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:85
+#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:105
+#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:134
+#, php-format
+msgid "Available placeholders: %s"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:236
+msgid "Note to customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:237
+msgid "Send the order note to the customer by email"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:238
+msgid "If off, only you see the note."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:260
+#: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:45
+msgid "No changes..."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:285
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:403
+msgid "Paid Order Status"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:288
+msgid "Status of an order after a successful payment."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:288
+msgid "WooCommerce uses \"Processing\", or \"Completed\" if all products are virtual and downloadable."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-pro-settings.php:289
+msgid "Your other enabled payment methods, for example cards or PayPal, will be here."
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:33
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:48
+msgid "Rule Log"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:60
+msgid "Rule Log Options"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:65
+msgid "Rule log"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:66
+msgid "Save each status change that a rule makes"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:72
+msgid "Keep for (days)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-order-status-rules-settings-log.php:73
+msgid "Older rows are deleted. Set it to zero to keep all rows."
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:60
@@ -392,25 +997,26 @@ msgid "Adds admin \"Order Status History\" meta box."
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:118
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:205
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:221
 msgid "Orders"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:119
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:206
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:222
 msgid "Subscriptions"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:123
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:297
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:313
 msgid "Allow rules processing via URL"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:124
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:173
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:327
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:349
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:392
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:163
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:189
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:343
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:365
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:408
 #: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:55
 #: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:151
 msgid "Enable"
@@ -418,228 +1024,243 @@ msgstr ""
 
 #. Translators: %s: URL.
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:128
+#, php-format
 msgid "This will allow to initiate all rules processing via URL: %s."
 msgstr ""
 
 #. Translators: %s: Section title.
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:141
+#, php-format
 msgid "For example, this could be useful if you are going to disable %s and use \"real\" (i.e., server) cron jobs instead."
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:143
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:290
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:306
 msgid "Periodical Processing Options"
 msgstr ""
 
 #. Translators: %s: Parameter name.
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:154
+#, php-format
 msgid "%s URL parameter"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:162
+msgid "Improved matching"
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:165
+msgid "Coupon codes and emails match in small and capital letters, and spaces in \"Meta value\" lists are ignored."
+msgstr ""
+
+#. Translators: %s: Example.
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:168
+#, php-format
+msgid "Emails can be a whole domain: %s."
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:171
+msgid "Time of unpaid orders is counted from the day of the order, even if you edit the order later."
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:178
 msgid "Disabled conditions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:163
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:179
 msgid "Removes the selected conditions from each rule's settings."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:172
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:188
 msgid "Debug"
 msgstr ""
 
 #. Translators: %s: Link.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:176
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:192
+#, php-format
 msgid "Will add a log to %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:178
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:194
 msgid "WooCommerce > Status > Logs"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:193
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:209
 msgid "Orders Query Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:194
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:210
 msgid "Affects \"Periodical Processing\" options, \"Rules processing via URL\" option and \"Run all rules now\" tool."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:199
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:215
 msgid "Order types"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:210
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:226
 msgid "Orders sorting"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:211
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:227
 msgid "Order by"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:217
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:233
 msgid "ID"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:218
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:234
 msgid "Random"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:219
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:235
 msgid "Date"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:220
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:236
 msgid "Modified"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:224
-msgid "Order"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:230
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:246
 msgid "Descending"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:231
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:247
 msgid "Ascending"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:235
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:251
 msgid "Max orders"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:236
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:252
 msgid "Maximum number of orders to update in a single run."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:237
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:253
 msgid "Set to -1 to update all eligible orders at once."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:251
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:267
 msgid "Order Status History Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:256
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:272
 msgid "Empty order status history"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:257
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:273
 msgid "Plugin must be enabled at the time order status change occurs, so there is no order status change history on initial plugin install. This can be solved by using order creation (or modification) date instead (i.e., instead of real status change date). This is ignored for orders with available real status change history."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:263
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:278
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:279
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:294
 msgid "Do nothing"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:264
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:280
 msgid "Use order date created"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:265
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:281
 msgid "Use order date modified"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:269
-msgid "Non-matching order status"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:270
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:286
 msgid "If order status is not properly changed (e.g., by some plugin), it may happen that current order status does not match the last record in order status change history."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:271
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:287
 msgid "In this case order status rules will not be applied."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:272
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:288
 msgid "You can change this behaviour here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:279
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:295
 msgid "Use latest record anyway"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:292
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:308
 msgid "Although it's possible to enable both periodical processing options, we recommend enabling only one of them."
 msgstr ""
 
 #. Translators: %s: Option title.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:295
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:311
+#, php-format
 msgid "If you are going to disable both periodical processing options, you may want to enable the %s option and set up \"real\" (i.e., server) cron job."
 msgstr ""
 
 #. Translators: %s: Tool link.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:302
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:318
+#, php-format
 msgid "Also you can use our %s tool manually."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:304
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:320
 #: includes/settings/class-alg-wc-order-status-rules-settings-tools.php:58
 msgid "Run all rules now"
 msgstr ""
 
 #. Translators: %s: Name of the constant.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:314
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:330
+#, php-format
 msgid "Crons (%s) are disabled on your site!"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:326
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:342
 msgid "Use WP cron"
 msgstr ""
 
 #. Translators: %s: Page link.
 #. Translators: %s: Action Scheduler link.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:330
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:353
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:346
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:369
+#, php-format
 msgid "This will use %s to process the rules periodically."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:332
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:348
 msgid "WordPress crons"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:340
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:356
 msgid "Interval"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:348
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:364
 msgid "Use Action Scheduler"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:355
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:371
 msgid "Action Scheduler"
 msgstr ""
 
 #. Translators: %1$s: URL, %2$s: Hook name.
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:360
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:376
+#, php-format
 msgid "Action Scheduler has a built in <a href=\"%1$s\" target=\"_blank\">administration screen</a> for monitoring, debugging and manually triggering scheduled actions. Search for the %2$s hook there."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:372
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:388
 msgid "Interval (in seconds)"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:386
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:402
 msgid "Compatibility Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:391
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:407
 msgid "\"Doctreat\" theme"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:393
+#: includes/settings/class-alg-wc-order-status-rules-settings-advanced.php:409
 msgid "For the \"Doctreat - Doctors Directory WordPress Theme\" by AmentoTech."
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:33
 msgid "Extra"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:45
-msgid "No changes..."
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:51
@@ -654,6 +1275,7 @@ msgstr ""
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:59
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:85
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:98
+#, php-format
 msgid "WooCommerce default: %s."
 msgstr ""
 
@@ -679,6 +1301,7 @@ msgstr ""
 
 #. Translators: %1$s: Order status, %2$s: Order status.
 #: includes/settings/class-alg-wc-order-status-rules-settings-extra.php:111
+#, php-format
 msgid "WooCommerce default: %1$s or %2$s (if the order contains a downloadable product)."
 msgstr ""
 
@@ -687,18 +1310,26 @@ msgid "General"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-general.php:46
-msgid "Order Status Rules Options"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:52
-msgid "Enable plugin"
+msgid "Your Rules"
 msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-general.php:59
+msgid "Order Status Rules Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:65
+msgid "Enable plugin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:66
+msgid "Changes order statuses by your rules. When it is off, no rule runs by itself."
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:72
 msgid "Total rules"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:60
+#: includes/settings/class-alg-wc-order-status-rules-settings-general.php:73
 msgid "New settings sections will be added if you change this option and \"Save changes\"."
 msgstr ""
 
@@ -750,19 +1381,13 @@ msgstr ""
 msgid "Before"
 msgstr ""
 
-#. Translators: %s: Placeholder list.
-#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:85
-#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:105
-#: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:134
-msgid "Available placeholders: %s"
-msgstr ""
-
 #: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:102
 msgid "Each record"
 msgstr ""
 
 #. Translators: %s: Symbol code.
 #: includes/settings/class-alg-wc-order-status-rules-settings-my-account.php:122
+#, php-format
 msgid "%s is a HTML code for the right arrow symbol."
 msgstr ""
 
@@ -774,474 +1399,429 @@ msgstr ""
 msgid "Reverse status history"
 msgstr ""
 
-#. Translators: %d: Rule ID.
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:38
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:75
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:195
-msgid "Rule #%d"
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:88
+msgid "This status no longer exists, so the rule does not run. Please choose another status."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:84
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:131
 msgid "Enable/Disable"
 msgstr ""
 
 #. Translators: %d: Rule ID.
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:88
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:135
+#, php-format
 msgid "Enable rule #%d"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:97
-msgid "Status from"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:105
-msgid "Status to"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:113
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:161
 msgid "Admin title"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:113
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:161
 msgid "optional"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:135
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:180
+msgid "Matching orders"
+msgstr ""
+
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:197
 msgid "Time trigger"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:136
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:198
 msgid "Set it to zero for an immediate status update."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:148
-msgid "second(s)"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:149
-msgid "minute(s)"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:150
-msgid "hour(s)"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:151
-msgid "day(s)"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:152
-msgid "week(s)"
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:156
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:218
 msgid "Skip days"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:157
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:219
 msgid "Ignored if empty, or if all seven days are selected."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:164
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:226
 msgid "Monday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:165
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:227
 msgid "Tuesday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:166
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:228
 msgid "Wednesday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:167
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:229
 msgid "Thursday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:168
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:230
 msgid "Friday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:169
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:231
 msgid "Saturday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:170
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:232
 msgid "Sunday"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:174
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:236
 msgid "Skip dates"
 msgstr ""
 
 #. Translators: %1$s: The date format, %2$s: 01, %3$s: 12, %4$s: 01, %5$s: 31.
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:178
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:240
+#, php-format
 msgid "Comma-separated list of dates in %1$s format (two digits with leading zeros, month - %2$s to %3$s, day - %4$s to %5$s)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:185
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:232
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:265
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:298
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:315
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:365
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:384
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:441
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:460
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:512
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:548
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:580
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:612
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:722
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:739
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:758
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:835
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:851
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:889
-msgid "Ignored if empty."
-msgstr ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:188
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:250
 msgid "Dates (e.g., holidays)."
 msgstr ""
 
 #. Translators: %s: Date examples.
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:191
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:253
+#, php-format
 msgid "E.g.: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:217
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:279
 msgid "Order Minimum/Maximum Amounts"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:230
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:292
 msgid "Minimum order amount (subtotal)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:231
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:293
 msgid "If you want the rule to be applied only for orders with subtotal equal or greater than some value, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:239
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:272
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:301
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:334
 msgid "Order amount type"
 msgstr ""
 
 #. Translators: %s: Option title.
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:242
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:275
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:304
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:337
+#, php-format
 msgid "Used in the \"%s\" option."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:250
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:283
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:312
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:345
 msgid "Order subtotal"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:251
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:284
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:313
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:346
 msgid "Order total"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:263
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:325
 msgid "Maximum order amount (subtotal)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:264
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:326
 msgid "If you want the rule to be applied only for orders with subtotal equal or less than some value, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:296
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:358
 msgid "Minimum number of items in the order."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:297
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:359
 msgid "If you want the rule to be applied only for orders with number of items equal or greater than some value, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:313
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:375
 msgid "Maximum number of items in the order."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:314
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:376
 msgid "If you want the rule to be applied only for orders with number of items equal or less than some value, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:350
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:412
 msgid "Order Payment & Shipping"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:363
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:425
 msgid "Required payment gateways."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:364
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:426
 msgid "If you want the rule to be applied only for orders with selected payment gateways, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:382
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:444
 msgid "Required shipping methods."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:383
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:445
 msgid "If you want the rule to be applied only for orders with selected shipping methods, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:393
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:455
 msgid "Local pickup location name"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:394
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:456
 msgid "Optionally compare the \"Shipping > Local pickup\" location name."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:426
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:488
 msgid "Order Countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:438
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:500
 msgid "Billing countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:439
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:501
 msgid "Required billing countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:440
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:502
 msgid "If you want the rule to be applied only for orders with selected billing countries, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:457
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:519
 msgid "Shipping countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:458
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:520
 msgid "Required shipping countries"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:459
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:521
 msgid "If you want the rule to be applied only for orders with selected shipping countries, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:497
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:559
 msgid "Order Products"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:510
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:572
 msgid "Required products."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:511
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:573
 msgid "If you want the rule to be applied only for orders with selected products, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:519
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:581
 msgid "Search for a product&hellip;"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:525
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:557
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:589
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:621
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:587
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:619
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:651
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:683
 msgid "\"Require all / Exclude all\" means that all products in the order must match the selection (vs at least one product)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:531
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:563
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:595
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:627
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:593
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:625
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:657
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:689
 msgid "Require"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:532
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:564
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:596
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:628
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:594
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:626
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:658
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:690
 msgid "Require all"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:533
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:565
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:597
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:629
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:595
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:627
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:659
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:691
 msgid "Exclude"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:534
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:566
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:598
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:630
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:596
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:628
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:660
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:692
 msgid "Exclude all"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:546
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:608
 msgid "Required product categories."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:547
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:609
 msgid "If you want the rule to be applied only for orders with selected product categories, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:578
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:640
 msgid "Required product tags."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:579
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:641
 msgid "If you want the rule to be applied only for orders with selected product tags, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:610
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:672
 msgid "Required product stock status."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:611
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:673
 msgid "If you want the rule to be applied only for orders with selected product stock status, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:659
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:721
 msgid "Order Coupons"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:665
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:727
 msgid "Required coupons."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:666
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:728
 msgid "If you want the rule to be applied only for orders with any or specific coupon(s), you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:672
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:786
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:734
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:848
 msgid "Do not check"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:673
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:735
 msgid "Any coupon"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:674
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:736
 msgid "Specific coupon(s)"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:675
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:737
 msgid "No coupons"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:679
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:741
 msgid "Specific coupons"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:680
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:742
 msgid "Coupon codes."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:681
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:721
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:743
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:783
 msgid "Can be a comma-separated list."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:682
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:744
 msgid "Ignored unless the \"Coupons\" option is set to \"Specific coupon(s)\"."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:706
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:768
 msgid "Order Users"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:719
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:781
 msgid "Required billing emails."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:720
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:782
 msgid "If you want the rule to be applied only for orders with selected billing emails, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:737
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:799
 msgid "Required user roles."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:738
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:800
 msgid "If you want the rule to be applied only for orders from selected user roles, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:756
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:818
 msgid "Required users."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:757
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:819
 msgid "If you want the rule to be applied only for orders from selected users, you can set them here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:765
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:827
 msgid "Search for a user&hellip;"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:779
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:841
 msgid "Is order user a paying customer?"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:780
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:842
 msgid "If you want the rule to be applied only for orders from paying or not paying customers, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:788
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:850
 msgid "Not paying customer"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:820
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:882
 msgid "Order Dates"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:833
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:849
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:895
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:911
 msgid "Date (UTC)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:834
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:896
 msgid "If you want the rule to be applied only for orders created before some date, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:850
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:912
 msgid "If you want the rule to be applied only for orders created after some date, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:880
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:942
 msgid "Order Meta"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:886
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:948
 msgid "Meta key"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:887
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:949
 msgid "Required order meta."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:888
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:950
 msgid "If you want the rule to be applied only for orders with specific order meta value, you can set it here."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:895
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:957
 msgid "Meta value"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:901
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:963
 msgid "Multiple meta values"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:902
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:964
 msgid "Allows setting multiple meta values as a comma-separated list."
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:908
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:970
 msgid "Meta compare"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:914
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:976
 msgid "Equals"
 msgstr ""
 
-#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:915
+#: includes/settings/class-alg-wc-order-status-rules-settings-rule.php:977
 msgid "Not equals"
 msgstr ""
 
@@ -1255,6 +1835,7 @@ msgstr ""
 
 #. Translators: %1$s: Time, %2$s: Human-readable time difference.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:143
+#, php-format
 msgid "Next cron event is scheduled on %1$s (%2$s)."
 msgstr ""
 
@@ -1264,20 +1845,17 @@ msgstr ""
 
 #. Translators: %s: Human-readable time difference.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:150
+#, php-format
 msgid "i.e., in %s"
 msgstr ""
 
 #. Translators: %1$s: Number of enabled rules, %2$s: Rule ID list.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:183
+#, php-format
 msgid "%1$s enabled rule: %2$s."
 msgid_plural "%1$s enabled rules: %2$s."
 msgstr[0] ""
 msgstr[1] ""
-
-#: includes/settings/class-alg-wc-order-status-rules-settings-section.php:191
-#: includes/settings/class-alg-wc-order-status-rules-settings-section.php:193
-msgid "Rule"
-msgstr ""
 
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:198
 msgid "enabled rules."
@@ -1289,26 +1867,31 @@ msgstr ""
 
 #. Translators: %s: Term ID.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:281
+#, php-format
 msgid "Product category #%s"
 msgstr ""
 
 #. Translators: %s: Term ID.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:299
+#, php-format
 msgid "Product tag #%s"
 msgstr ""
 
 #. Translators: %d: Product ID.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:413
+#, php-format
 msgid "Product #%d"
 msgstr ""
 
 #. Translators: %d: User ID.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:423
+#, php-format
 msgid "User #%d"
 msgstr ""
 
 #. Translators: %1$s: Customer name, %2$s Customer id, %3$s: Customer email.
 #: includes/settings/class-alg-wc-order-status-rules-settings-section.php:437
+#, php-format
 msgid "%1$s (#%2$s &ndash; %3$s)"
 msgstr ""
 
@@ -1325,43 +1908,156 @@ msgstr ""
 msgid "Check the box and save changes to run all rules now."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:117
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:175
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:180
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:263
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:295
+msgid "Rules"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:275
+msgid "WooCommerce Scheduled & Automatic Order Status Controller"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:279
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:284
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:285
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:288
+msgid "Settings sections"
+msgstr ""
+
+#. Translators: %s: Rule title.
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:304
+#, php-format
+msgid "%s (off)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:360
+msgid "Rules by a date: event, booking, delivery or expiry date"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:361
+msgid "Change a status without an email to the customer"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:362
+msgid "Your own order note for each rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:363
+msgid "Rule log with undo and CSV export"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:364
+msgid "Run rules on the orders you choose"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:365
+msgid "Status of paid orders for each payment method"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:368
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:370
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:388
+msgid "Dates, Emails and Notes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:391
+msgid "Count from a date"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:391
+msgid "For example, complete the order 1 day after the event date of the product."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:392
+msgid "More than one status"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:392
+msgid "Use the same rule for several \"Status from\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:393
+msgid "Change the status, but do not send the WooCommerce email to the customer."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:394
+msgid "Your own order note"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:394
+msgid "Add a private note, or a note that the customer gets by email."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:406
+msgid "Other payment methods"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:406
+msgid "Choose the status of paid orders for each payment method, for example cards or PayPal."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:435
 msgid "Settings Tools"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:131
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:449
 msgid "Copy settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:132
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:450
 msgid "Select a rule to copy settings from and save changes."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:133
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:451
 msgid "Please note that there is no undo for this action. Your current rule settings will be overwritten."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:149
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:467
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:150
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:468
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:151
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:469
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:189
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:507
 msgid "Select a rule&hellip;"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:237
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:555
 msgid "Your settings have been copied."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:274
-#: includes/settings/class-alg-wc-settings-order-status-rules.php:292
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:599
+#: includes/settings/class-alg-wc-settings-order-status-rules.php:617
 msgid "Your settings have been reset."
 msgstr ""

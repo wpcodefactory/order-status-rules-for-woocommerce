@@ -247,13 +247,55 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Conditions' ) ) :
 				) &&
 				(
 					empty( $options['billing_emails'][ $rule_id ] ) ||
-					in_array(
+					$this->check_billing_email(
 						( is_callable( array( $order, 'get_billing_email' ) ) ? $order->get_billing_email() : '' ),
-						array_map( 'trim', explode( ',', $options['billing_emails'][ $rule_id ] ) ),
-						true
+						array_map( 'trim', explode( ',', $options['billing_emails'][ $rule_id ] ) )
 					)
 				)
 			);
+		}
+
+		/**
+		 * Is the "Improved matching" option on?
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return bool
+		 */
+		public function is_improved_matching() {
+			return alg_wc_order_status_rules()->core->is_improved_matching();
+		}
+
+		/**
+		 * Check billing email.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param string $email  Billing email of the order.
+		 * @param array  $values Emails of the rule. With "Improved matching": `*@example.com` for all emails of a domain.
+		 *
+		 * @return bool
+		 */
+		public function check_billing_email( $email, $values ) {
+			if ( in_array( $email, $values, true ) ) {
+				return true;
+			}
+			if ( '' === $email || ! $this->is_improved_matching() ) {
+				return false;
+			}
+			$email = strtolower( $email );
+			foreach ( $values as $value ) {
+				$value = strtolower( $value );
+				if ( $email === $value ) {
+					return true;
+				}
+				if ( 0 === strpos( $value, '*@' ) && substr( $email, -( strlen( $value ) - 1 ) ) === substr( $value, 1 ) ) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/**
@@ -398,6 +440,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Conditions' ) ) :
 					return ( empty( $order_coupons ) );
 				case 'specific':
 					$specific_coupons = array_map( 'trim', explode( ',', $specific_coupons ) );
+					if ( $this->is_improved_matching() ) {
+						$order_coupons    = array_map( 'wc_strtolower', $order_coupons );
+						$specific_coupons = array_map( 'wc_strtolower', $specific_coupons );
+					}
 					return $this->is_array_intersect( $order_coupons, $specific_coupons );
 			}
 			return true;
@@ -522,7 +568,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Conditions' ) ) :
 			// Compare.
 			$res = (
 				'yes' === $meta_value_is_multiple ?
-				in_array( $_meta_value, explode( ',', $meta_value ), true ) :
+				(
+					in_array( $_meta_value, explode( ',', $meta_value ), true ) ||
+					( $this->is_improved_matching() && in_array( trim( $_meta_value ), array_map( 'trim', explode( ',', $meta_value ) ), true ) )
+				) :
 				$_meta_value === $meta_value
 			);
 

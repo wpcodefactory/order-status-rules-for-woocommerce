@@ -52,7 +52,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Default_Status' ) ) :
 			$_status = get_option( 'alg_wc_order_status_rules_default_order_status', '' );
 			return (
 				'' !== $_status ?
-				$_status :
+				preg_replace( '/^wc-/', '', $_status ) : // WooCommerce expects no prefix here.
 				$status
 			);
 		}

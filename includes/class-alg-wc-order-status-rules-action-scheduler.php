@@ -47,8 +47,21 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Action_Scheduler' ) ) :
 					add_action( 'init', array( $this, 'schedule_action' ) );
 					add_action( $this->action, array( $this, 'process_rules_action_scheduler' ) );
 				} else {
-					add_action( 'init', array( $this, 'unschedule_action' ) );
+					add_action( 'init', array( $this, 'maybe_unschedule_action' ) );
 				}
+			}
+			register_deactivation_hook( ALG_WC_ORDER_STATUS_RULES_FILE, array( $this, 'unschedule_action' ) );
+		}
+
+		/**
+		 * Unschedule action, once after the option was turned off.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function maybe_unschedule_action() {
+			if ( 'no' !== get_option( 'alg_wc_order_status_rules_is_action_scheduled', '' ) ) {
+				$this->unschedule_action();
 			}
 		}
 
@@ -59,7 +72,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Action_Scheduler' ) ) :
 		 * @since   2.3.0
 		 */
 		public function process_rules_action_scheduler() {
-			alg_wc_order_status_rules()->core->process_rules( false );
+			$core         = alg_wc_order_status_rules()->core;
+			$core->source = 'cron';
+			$core->process_rules( false );
+			$core->source = 'status';
 		}
 
 		/**
@@ -69,7 +85,11 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Action_Scheduler' ) ) :
 		 * @since   2.3.0
 		 */
 		public function unschedule_action() {
+			if ( ! function_exists( 'as_unschedule_all_actions' ) ) {
+				return;
+			}
 			as_unschedule_all_actions( $this->action );
+			update_option( 'alg_wc_order_status_rules_is_action_scheduled', 'no' );
 		}
 
 		/**
@@ -79,6 +99,9 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Action_Scheduler' ) ) :
 		 * @since   2.3.0
 		 */
 		public function schedule_action() {
+			if ( 'yes' !== get_option( 'alg_wc_order_status_rules_is_action_scheduled', '' ) ) {
+				update_option( 'alg_wc_order_status_rules_is_action_scheduled', 'yes' );
+			}
 			if (
 				function_exists( 'as_has_scheduled_action' ) &&
 				( $interval_in_seconds = get_option( 'alg_wc_order_status_rules_action_scheduler_interval', 3600 ) ) && // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure, Generic.CodeAnalysis.AssignmentInCondition.Found

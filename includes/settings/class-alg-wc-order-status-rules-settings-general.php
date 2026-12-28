@@ -43,6 +43,19 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_General' ) ) :
 		public function get_settings() {
 			return array(
 				array(
+					'title' => __( 'Your Rules', 'order-status-rules-for-woocommerce' ),
+					'type'  => 'title',
+					'id'    => 'alg_wc_order_status_rules_overview',
+				),
+				array(
+					'type'     => 'alg_wc_order_status_rules_overview',
+					'next_run' => $this->get_next_scheduled_desc(),
+				),
+				array(
+					'type' => 'sectionend',
+					'id'   => 'alg_wc_order_status_rules_overview',
+				),
+				array(
 					'title' => __( 'Order Status Rules Options', 'order-status-rules-for-woocommerce' ),
 					'type'  => 'title',
 					'id'    => 'alg_wc_order_status_rules_plugin_options',
@@ -50,7 +63,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_General' ) ) :
 				array(
 					'title'    => __( 'Order Status Rules', 'order-status-rules-for-woocommerce' ),
 					'desc'     => '<strong>' . __( 'Enable plugin', 'order-status-rules-for-woocommerce' ) . '</strong>',
-					'desc_tip' => __( 'Automate WooCommerce order statuses. Beautifully.', 'order-status-rules-for-woocommerce' ),
+					'desc_tip' => __( 'Changes order statuses by your rules. When it is off, no rule runs by itself.', 'order-status-rules-for-woocommerce' ),
 					'id'       => 'alg_wc_order_status_rules_plugin_enabled',
 					'default'  => 'yes',
 					'type'     => 'checkbox',

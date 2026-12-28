@@ -59,39 +59,356 @@ if ( ! class_exists( 'Alg_WC_Settings_Order_Status_Rules' ) ) :
 			// "Extra" section.
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-order-status-rules-settings-extra.php';
 
-			// Scripts.
+			// More sections.
+			do_action( 'alg_wc_order_status_rules_settings_sections' );
+
+			// Scripts and styles.
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
+
+			// Header.
+			add_action( 'all_admin_notices', array( $this, 'output_header' ), 0 );
+
+			// Output.
+			add_action( 'woocommerce_admin_field_alg_wc_order_status_rules_card_start', array( $this, 'output_card_start' ) );
+			add_action( 'woocommerce_admin_field_alg_wc_order_status_rules_card_end', array( $this, 'output_card_end' ) );
+			add_action( 'woocommerce_admin_field_alg_wc_order_status_rules_pro_card', array( $this, 'output_pro_card' ) );
 		}
 
 		/**
-		 * Admin scripts.
+		 * Is it the plugin's settings tab?
 		 *
-		 * @version 3.9.3
-		 * @since   1.8.1
+		 * @version 4.0.0
+		 * @since   4.0.0
 		 *
-		 * @param string $hook The current admin page.
+		 * @return bool
+		 */
+		public function is_plugin_tab() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			return (
+				isset( $_GET['page'], $_GET['tab'] ) &&
+				'wc-settings' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) &&
+				$this->id === sanitize_text_field( wp_unslash( $_GET['tab'] ) )
+			);
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		}
+
+		/**
+		 * Remove the logo and title that the WPFactory admin menu library prints. For the plugin's settings tab only.
 		 *
-		 * @return void
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function remove_library_title() {
+			global $wp_filter;
+			if ( empty( $wp_filter['all_admin_notices'] ) ) {
+				return;
+			}
+			foreach ( $wp_filter['all_admin_notices']->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					$function = $callback['function'];
+					if (
+						is_array( $function ) &&
+						is_a( $function[0], 'WPFactory\\WPFactory_Admin_Menu\\WC_Settings_Menu_Item_Swapper' ) &&
+						'add_page_title' === $function[1]
+					) {
+						remove_action( 'all_admin_notices', $function, $priority );
+					}
+				}
+			}
+		}
+
+		/**
+		 * Output sections.
 		 *
-		 * @todo (v3.9.3) Check `$_GET['section']` as well (`rule_X` or `advanced`)?
+		 * The sections are tabs in the header.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function output_sections() {}
+
+		/**
+		 * Output card start.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function output_card_start() {
+			echo '<div class="alg-wc-osr-card">';
+		}
+
+		/**
+		 * Output card end.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function output_card_end() {
+			echo '</div>';
+		}
+
+		/**
+		 * Get URL of the Pro version.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_url() {
+			return 'https://wpfactory.com/item/order-status-rules-for-woocommerce/';
+		}
+
+		/**
+		 * Output a card that is only in the Pro version.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param array $field Field.
+		 */
+		public function output_pro_card( $field ) {
+			?>
+			<div class="alg-wc-osr-card is-pro">
+				<div class="alg-wc-osr-pro-head">
+					<div>
+						<h2><?php echo esc_html( $field['title'] ); ?> <span class="alg-wc-osr-pro-badge"><?php esc_html_e( 'Pro', 'order-status-rules-for-woocommerce' ); ?></span></h2>
+						<?php if ( '' !== $field['desc'] ) : ?>
+							<p><?php echo esc_html( $field['desc'] ); ?></p>
+						<?php endif; ?>
+					</div>
+					<a class="button" target="_blank" href="<?php echo esc_url( $this->get_pro_url() ); ?>"><?php esc_html_e( 'Unlock with Pro', 'order-status-rules-for-woocommerce' ); ?></a>
+				</div>
+				<?php if ( ! empty( $field['rows'] ) ) : ?>
+					<table class="form-table">
+						<?php foreach ( $field['rows'] as $title => $desc ) : ?>
+							<tr>
+								<th scope="row" class="titledesc"><?php echo esc_html( $title ); ?></th>
+								<td class="forminp forminp-checkbox"><label><input type="checkbox" disabled> <?php echo esc_html( $desc ); ?></label></td>
+							</tr>
+						<?php endforeach; ?>
+					</table>
+				<?php endif; ?>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Admin scripts and styles.
+		 *
+		 * @version 4.0.0
+		 * @since   3.9.3
+		 *
+		 * @param string $hook The current admin page hook.
 		 */
 		public function admin_scripts( $hook ) {
-			if (
-				'woocommerce_page_wc-settings' !== $hook ||
-				! isset( $_GET['tab'] ) || // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				'alg_wc_order_status_rules' !== sanitize_text_field( wp_unslash( $_GET['tab'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			) {
+			if ( 'woocommerce_page_wc-settings' !== $hook || ! $this->is_plugin_tab() ) {
 				return;
 			}
 
-			$min_suffix = ( defined( 'WP_DEBUG' ) && true === WP_DEBUG ? '' : '.min' );
+			// The time of the file is added, as caches must not serve an older one.
 			wp_enqueue_script(
 				'alg-wc-order-status-rules-admin',
-				alg_wc_order_status_rules()->plugin_url() . '/assets/js/alg-wc-order-status-rules-admin' . $min_suffix . '.js',
+				alg_wc_order_status_rules()->plugin_url() . '/assets/js/alg-wc-order-status-rules-admin.js',
 				array( 'jquery' ),
-				alg_wc_order_status_rules()->version,
+				alg_wc_order_status_rules()->version . '.' . filemtime( dirname( __DIR__, 2 ) . '/assets/js/alg-wc-order-status-rules-admin.js' ),
 				true
 			);
+			wp_enqueue_style(
+				'alg-wc-order-status-rules-admin',
+				alg_wc_order_status_rules()->plugin_url() . '/assets/css/alg-wc-order-status-rules-admin.css',
+				array(),
+				alg_wc_order_status_rules()->version . '.' . filemtime( dirname( __DIR__, 2 ) . '/assets/css/alg-wc-order-status-rules-admin.css' )
+			);
+		}
+
+		/**
+		 * Get URL of a section.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param string $section Section ID.
+		 *
+		 * @return string
+		 */
+		public function get_section_url( $section ) {
+			return admin_url( 'admin.php?page=wc-settings&tab=' . $this->id . '&section=' . sanitize_title( $section ) );
+		}
+
+		/**
+		 * Output the bar at the top of the settings: logo, name, version, links and sections.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function output_header() {
+			if ( ! $this->is_plugin_tab() ) {
+				return;
+			}
+			global $current_section;
+
+			$this->remove_library_title();
+
+			// The rules share one tab.
+			$tabs    = array();
+			$rules   = array();
+			$is_rule = ( 0 === strpos( (string) $current_section, 'rule_' ) );
+			foreach ( $this->get_sections() as $id => $label ) {
+				if ( 0 !== strpos( (string) $id, 'rule_' ) ) {
+					$tabs[ $id ] = $label;
+					continue;
+				}
+				if ( ! $rules ) {
+					$tabs[ $id ] = __( 'Rules', 'order-status-rules-for-woocommerce' );
+				}
+				$rules[ $id ] = $label;
+			}
+			$titles  = get_option( 'alg_wc_order_status_rules_title', array() );
+			$enabled = get_option( 'alg_wc_order_status_rules_enabled', array() );
+			?>
+			<?php // The second class is for the scroll script of the WPFactory admin menu library. ?>
+			<div class="alg-wc-osr-header has-tabs wpfam-woocommerce-layout__header">
+				<div class="alg-wc-osr-header__top">
+					<img src="<?php echo esc_url( alg_wc_order_status_rules()->plugin_url() . '/assets/images/icon.svg' ); ?>" alt="" width="40" height="40">
+					<div class="alg-wc-osr-header__name">
+						<h1><?php esc_html_e( 'WooCommerce Scheduled & Automatic Order Status Controller', 'order-status-rules-for-woocommerce' ); ?></h1>
+						<span>
+							<?php
+							/* Translators: %s: Version number. */
+							echo esc_html( sprintf( __( 'Version %s', 'order-status-rules-for-woocommerce' ), alg_wc_order_status_rules()->version ) );
+							?>
+						</span>
+					</div>
+					<div class="alg-wc-osr-header__links">
+						<a href="https://wpfactory.com/docs/automatic-order-status-controller/" target="_blank"><?php esc_html_e( 'Documentation', 'order-status-rules-for-woocommerce' ); ?></a>
+						<a href="https://wpfactory.com/contact-us/" target="_blank"><?php esc_html_e( 'Support', 'order-status-rules-for-woocommerce' ); ?></a>
+					</div>
+				</div>
+				<nav class="alg-wc-osr-header__tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'order-status-rules-for-woocommerce' ); ?>">
+					<?php foreach ( $tabs as $id => $label ) : ?>
+						<?php $is_current = ( isset( $rules[ $id ] ) ? $is_rule : (string) $id === (string) $current_section ); ?>
+						<a href="<?php echo esc_url( $this->get_section_url( $id ) ); ?>"<?php echo ( $is_current ? ' class="current" aria-current="page"' : '' ); ?>><?php echo esc_html( $label ); ?></a>
+					<?php endforeach; ?>
+				</nav>
+				<?php if ( $is_rule ) : ?>
+					<nav class="alg-wc-osr-header__subtabs" aria-label="<?php esc_attr_e( 'Rules', 'order-status-rules-for-woocommerce' ); ?>">
+						<?php foreach ( $rules as $id => $label ) : ?>
+							<?php
+							$rule_id = (int) substr( $id, 5 );
+							$is_on   = ( 'yes' === ( $enabled[ $rule_id ] ?? 'no' ) );
+							/* Translators: %d: Rule ID. */
+							$label = sprintf( __( 'Rule #%d', 'order-status-rules-for-woocommerce' ), $rule_id ) . ( ! empty( $titles[ $rule_id ] ) ? ': ' . $titles[ $rule_id ] : '' );
+							if ( ! $is_on ) {
+								/* Translators: %s: Rule title. */
+								$label = sprintf( __( '%s (off)', 'order-status-rules-for-woocommerce' ), $label );
+							}
+							$is_current = ( (string) $id === (string) $current_section );
+							?>
+							<a href="<?php echo esc_url( $this->get_section_url( $id ) ); ?>" title="<?php echo esc_attr( $label ); ?>" class="<?php echo ( $is_current ? 'current' : '' ) . ( $is_on ? '' : ' is-off' ); ?>"<?php echo ( $is_current ? ' aria-current="page"' : '' ); ?>><?php echo esc_html( $label ); ?></a>
+						<?php endforeach; ?>
+					</nav>
+				<?php endif; ?>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Output.
+		 *
+		 * Each settings section is printed as a card. The settings themselves are not changed.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function output() {
+			global $current_section;
+
+			$settings = $this->get_settings();
+			$pro_box  = apply_filters( 'alg_wc_order_status_rules_settings', $this->get_pro_box_html() );
+			$fields   = array();
+			foreach ( $settings as $field ) {
+				if ( 'title' === $field['type'] ) {
+					if ( '' !== $pro_box && $this->id . '_' . $current_section . '_settings_tools' === $field['id'] ) {
+						$fields = array_merge( $fields, $this->get_pro_cards() );
+					}
+					$fields[] = array( 'type' => 'alg_wc_order_status_rules_card_start' );
+				}
+				$fields[] = $field;
+				if ( 'sectionend' === $field['type'] ) {
+					$fields[] = array( 'type' => 'alg_wc_order_status_rules_card_end' );
+				}
+			}
+
+			echo '<div class="alg-wc-osr' . ( '' !== $pro_box ? ' has-pro-box' : '' ) . '">';
+			echo wp_kses_post( $pro_box );
+			echo '<div class="alg-wc-osr-main">';
+			WC_Admin_Settings::output_fields( $fields );
+			echo '</div></div>';
+		}
+
+		/**
+		 * Get "Do more with Pro" box HTML.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_box_html() {
+			$features = array(
+				__( 'Rules by a date: event, booking, delivery or expiry date', 'order-status-rules-for-woocommerce' ),
+				__( 'Change a status without an email to the customer', 'order-status-rules-for-woocommerce' ),
+				__( 'Your own order note for each rule', 'order-status-rules-for-woocommerce' ),
+				__( 'Rule log with undo and CSV export', 'order-status-rules-for-woocommerce' ),
+				__( 'Run rules on the orders you choose', 'order-status-rules-for-woocommerce' ),
+				__( 'Status of paid orders for each payment method', 'order-status-rules-for-woocommerce' ),
+			);
+			return '<div class="alg-wc-osr-card alg-wc-osr-pro-box">' .
+				'<h2>' . esc_html__( 'Do more with Pro', 'order-status-rules-for-woocommerce' ) . '</h2>' .
+				'<ul><li>' . implode( '</li><li>', array_map( 'esc_html', $features ) ) . '</li></ul>' .
+				'<a class="button button-primary" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' . esc_html__( 'Get the Pro version', 'order-status-rules-for-woocommerce' ) . '</a>' .
+			'</div>';
+		}
+
+		/**
+		 * Get cards that show what is in the Pro version. Their fields are disabled and never saved.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return array
+		 */
+		public function get_pro_cards() {
+			global $current_section;
+			if ( 0 === strpos( (string) $current_section, 'rule_' ) ) {
+				return array(
+					array(
+						'type'  => 'alg_wc_order_status_rules_pro_card',
+						'title' => __( 'Dates, Emails and Notes', 'order-status-rules-for-woocommerce' ),
+						'desc'  => '',
+						'rows'  => array(
+							__( 'Count from a date', 'order-status-rules-for-woocommerce' )     => __( 'For example, complete the order 1 day after the event date of the product.', 'order-status-rules-for-woocommerce' ),
+							__( 'More than one status', 'order-status-rules-for-woocommerce' )  => __( 'Use the same rule for several "Status from".', 'order-status-rules-for-woocommerce' ),
+							__( 'No customer email', 'order-status-rules-for-woocommerce' )     => __( 'Change the status, but do not send the WooCommerce email to the customer.', 'order-status-rules-for-woocommerce' ),
+							__( 'Your own order note', 'order-status-rules-for-woocommerce' )   => __( 'Add a private note, or a note that the customer gets by email.', 'order-status-rules-for-woocommerce' ),
+						),
+					),
+				);
+			}
+			if ( 'extra' === $current_section ) {
+				return array(
+					array(
+						'type'  => 'alg_wc_order_status_rules_pro_card',
+						'title' => __( 'Paid Order Status', 'order-status-rules-for-woocommerce' ),
+						'desc'  => '',
+						'rows'  => array(
+							__( 'Other payment methods', 'order-status-rules-for-woocommerce' ) => __( 'Choose the status of paid orders for each payment method, for example cards or PayPal.', 'order-status-rules-for-woocommerce' ),
+						),
+					),
+				);
+			}
+			return array();
 		}
 
 		/**
@@ -107,6 +424,7 @@ if ( ! class_exists( 'Alg_WC_Settings_Order_Status_Rules' ) ) :
 
 			// Settings.
 			$settings = apply_filters( 'woocommerce_get_settings_' . $this->id . '_' . $current_section, array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			$settings = apply_filters( 'alg_wc_order_status_rules_section_settings', $settings, (string) $current_section );
 
 			// Settings Tools: Start.
 			$settings_tools = array();
@@ -252,6 +570,7 @@ if ( ! class_exists( 'Alg_WC_Settings_Order_Status_Rules' ) ) :
 			global $current_section;
 
 			if ( 'yes' === get_option( $this->id . '_' . $current_section . '_reset', 'no' ) ) {
+				$improved_matching = get_option( 'alg_wc_order_status_rules_improved_matching', 'no' );
 				foreach ( $this->get_settings() as $option ) {
 					if ( isset( $option['id'] ) ) {
 						$id = explode( '[', $option['id'] );
@@ -267,6 +586,12 @@ if ( ! class_exists( 'Alg_WC_Settings_Order_Status_Rules' ) ) :
 							delete_option( $id[0] );
 						}
 					}
+				}
+
+				if ( 'advanced' === $current_section ) {
+					// A reset must not change which orders the rules match, and must not leave the URL without a secret.
+					update_option( 'alg_wc_order_status_rules_improved_matching', $improved_matching );
+					alg_wc_order_status_rules()->maybe_set_url_secret();
 				}
 
 				if ( method_exists( 'WC_Admin_Settings', 'add_message' ) ) {

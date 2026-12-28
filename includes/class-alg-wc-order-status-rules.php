@@ -42,6 +42,15 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules' ) ) :
 		public $core;
 
 		/**
+		 * Pro version. Not set in the free version.
+		 *
+		 * @since 4.0.0
+		 *
+		 * @var Alg_WC_Order_Status_Rules_Pro
+		 */
+		public $pro;
+
+		/**
 		 * The single instance of the class.
 		 *
 		 * @version 3.9.6
@@ -94,7 +103,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules' ) ) :
 
 			// Pro.
 			if ( 'order-status-rules-for-woocommerce-pro.php' === basename( ALG_WC_ORDER_STATUS_RULES_FILE ) ) {
-				require_once plugin_dir_path( __FILE__ ) . 'pro/class-alg-wc-order-status-rules-pro.php';
+				$this->pro = require_once plugin_dir_path( __FILE__ ) . 'pro/class-alg-wc-order-status-rules-pro.php';
 			}
 
 			// Include required files.
@@ -162,6 +171,9 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules' ) ) :
 
 			// Settings.
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+
+			// Rules overview, "Add rule" button, etc.
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-order-status-rules-admin-rules.php';
 
 			// Version update.
 			if ( get_option( 'alg_wc_order_status_rules_version', '' ) !== $this->version ) {
@@ -264,14 +276,30 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules' ) ) :
 		 */
 		public function version_updated() {
 			// Allow rules processing via URL: `secret` URL parameter.
-			if ( false === get_option( 'alg_wc_order_status_rules_url_secret' ) ) {
-				update_option(
-					'alg_wc_order_status_rules_url_secret',
-					md5( openssl_random_pseudo_bytes( 32 ) )
-				);
+			$this->maybe_set_url_secret();
+
+			// New install: the recommended settings.
+			if (
+				'' === get_option( 'alg_wc_order_status_rules_version', '' ) &&
+				false === get_option( 'alg_wc_order_status_rules_from' ) &&
+				false === get_option( 'alg_wc_order_status_rules_improved_matching' )
+			) {
+				update_option( 'alg_wc_order_status_rules_improved_matching', 'yes' );
 			}
 
 			update_option( 'alg_wc_order_status_rules_version', $this->version );
+		}
+
+		/**
+		 * Set the `secret` URL parameter, if it is empty.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 */
+		public function maybe_set_url_secret() {
+			if ( ! get_option( 'alg_wc_order_status_rules_url_secret' ) ) {
+				update_option( 'alg_wc_order_status_rules_url_secret', md5( openssl_random_pseudo_bytes( 32 ) ) );
+			}
 		}
 
 		/**

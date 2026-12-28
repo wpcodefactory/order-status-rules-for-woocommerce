@@ -93,6 +93,16 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		public $on_no_history;
 
 		/**
+		 * What started the current run: 'status', 'cron', 'manual', 'url', or 'screen'.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @var string
+		 */
+		public $source = 'status';
+
+		/**
 		 * Constructor.
 		 *
 		 * @version 3.8.0
@@ -257,9 +267,47 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 				add_action( $hook, array( $this, 'process_rules_for_order' ), $priority );
 				if ( 'alg_wc_order_status_rules_shop_order_screen' === $hook ) {
 					add_action( 'admin_head', array( $this, 'shop_order_screen' ) );
+					add_action( 'current_screen', array( $this, 'hpos_order_screen' ) );
 				}
 				if ( 'alg_wc_order_status_rules_shop_subscription_screen' === $hook ) {
 					add_action( 'admin_head', array( $this, 'shop_subscription_screen' ) );
+					add_action( 'current_screen', array( $this, 'hpos_order_screen' ) );
+				}
+			}
+		}
+
+		/**
+		 * Admin "Edit order" and "Edit subscription" pages with High-Performance Order Storage (HPOS).
+		 *
+		 * Runs before WooCommerce loads the order, so that the page shows the new status.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param WP_Screen $screen Current screen.
+		 *
+		 * @return void
+		 */
+		public function hpos_order_screen( $screen ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			if (
+				! isset( $_GET['action'], $_GET['id'] ) ||
+				'edit' !== $_GET['action'] ||
+				! empty( $_POST ) || // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The order is being saved.
+				! current_user_can( 'edit_shop_orders' ) || // phpcs:ignore WordPress.WP.Capabilities.Unknown
+				! function_exists( 'wc_get_page_screen_id' )
+			) {
+				return;
+			}
+			$order_id = absint( $_GET['id'] );
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+			foreach ( array( 'shop_order', 'shop_subscription' ) as $type ) {
+				$screen_id = wc_get_page_screen_id( $type );
+				if ( $screen_id && $type !== $screen_id && $screen_id === $screen->id ) {
+					$this->source = 'screen';
+					do_action( "alg_wc_order_status_rules_{$type}_screen", $order_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.InterpolatedHooknameNotSnakeCase
+					$this->source = 'status';
 				}
 			}
 		}
@@ -316,7 +364,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		/**
 		 * Process rules URL.
 		 *
-		 * @version 3.9.3
+		 * @version 4.0.0
 		 * @since   1.3.0
 		 *
 		 * @todo (dev) Optional "rule ID to process".
@@ -324,31 +372,52 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		 */
 		public function process_rules_url() {
 			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			$secret = (string) get_option( 'alg_wc_order_status_rules_url_secret', '' );
 			if (
 				! isset( $_GET['alg_wc_order_status_rules_process_rules'] ) ||
 				! isset( $_GET['secret'] ) ||
-				get_option( 'alg_wc_order_status_rules_url_secret', '' ) !== sanitize_text_field( wp_unslash( $_GET['secret'] ) ) ||
+				! is_string( $_GET['secret'] ) ||
+				'' === $secret || // An empty secret must not open the URL to everyone.
+				! hash_equals( $secret, sanitize_text_field( wp_unslash( $_GET['secret'] ) ) ) ||
 				is_admin()
 			) {
 				return;
 			}
+
+			$this->source = 'url';
+			$this->process_rules( false );
+
+			// Only here, after the secret was checked.
+			if ( isset( $_REQUEST['alg_wc_order_status_rules_process_rules_redirect'] ) ) {
+				wp_redirect( sanitize_url( wp_unslash( $_REQUEST['alg_wc_order_status_rules_process_rules_redirect'] ) ) ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+				exit;
+			}
 			// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-			$this->process_rules();
+			die();
 		}
 
 		/**
 		 * Process rules manual.
 		 *
-		 * @version 1.2.0
+		 * @version 4.0.0
 		 * @since   1.2.0
 		 */
 		public function process_rules_manual() {
 			if ( 'yes' === get_option( 'alg_wc_order_status_rules_run_now', 'no' ) ) {
 				update_option( 'alg_wc_order_status_rules_run_now', 'no' );
-				$this->process_rules( false );
+				$this->source = 'manual';
+				$changed      = $this->process_rules( false );
+				$this->source = 'status';
 				if ( method_exists( 'WC_Admin_Settings', 'add_message' ) ) {
-					WC_Admin_Settings::add_message( __( '"Run all rules now" tool executed.', 'order-status-rules-for-woocommerce' ) );
+					WC_Admin_Settings::add_message(
+						__( '"Run all rules now" tool executed.', 'order-status-rules-for-woocommerce' ) . ' ' .
+						sprintf(
+							/* Translators: %d: Number of orders. */
+							_n( '%d order changed.', '%d orders changed.', $changed, 'order-status-rules-for-woocommerce' ),
+							$changed
+						)
+					);
 				} else {
 					add_action( 'admin_notices', array( $this, 'admin_notice_process_rules_manual' ) );
 				}
@@ -381,8 +450,8 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		 * @return int Trigger time with skip days and dates considered.
 		 */
 		public function get_trigger_time_skip_days( $last_record_time, $trigger_time, $skip_days = false, $skip_dates = false ) {
-			$skip_days  = ( count( $skip_days ) < 7 ? $skip_days : false );
-			$skip_dates = array_map( 'trim', explode( ',', $skip_dates ) );
+			$skip_days  = ( is_array( $skip_days ) && count( $skip_days ) < 7 ? $skip_days : false ); // Not saved in old rules.
+			$skip_dates = array_map( 'trim', explode( ',', (string) $skip_dates ) );
 
 			if ( ! empty( $skip_days ) || ! empty( $skip_dates ) ) {
 				$total = $last_record_time;
@@ -455,7 +524,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 
 			if ( empty( $data ) && 'do_nothing' !== $this->on_no_history() ) {
 				$date = (
-					'use_date_created' === $this->on_no_history() ?
+					'use_date_created' === $this->on_no_history() || $this->is_improved_unpaid( $order ) ?
 					$order->get_date_created() :
 					$order->get_date_modified()
 				);
@@ -471,6 +540,34 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 			}
 
 			return $data;
+		}
+
+		/**
+		 * Is it an unpaid order that must be counted from the time it was placed?
+		 *
+		 * An order that is still pending has never changed its status, so any edit would start its time again.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param WC_Order $order Order object.
+		 *
+		 * @return bool
+		 */
+		public function is_improved_unpaid( $order ) {
+			return ( $this->is_improved_matching() && 'pending' === $order->get_status() );
+		}
+
+		/**
+		 * Is the "Improved matching" option on?
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return bool
+		 */
+		public function is_improved_matching() {
+			return ( 'yes' === get_option( 'alg_wc_order_status_rules_improved_matching', 'no' ) );
 		}
 
 		/**
@@ -614,18 +711,17 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		/**
 		 * Process rules.
 		 *
-		 * @version 3.9.6
+		 * @version 4.0.0
 		 * @since   1.0.0
 		 *
 		 * @param bool $do_die Whether to die after processing rules.
 		 *
-		 * @return void
+		 * @return int Number of changed orders.
 		 *
 		 * @see https://github.com/woocommerce/woocommerce/wiki/wc_get_orders-and-WC_Order_Query
 		 *
 		 * @todo (dev) Code refactoring: `args`, `step`, `skip`?
 		 * @todo (dev) Optimization: Stop on `( $last_record['to'] !== $args['order_status'] && ! $this->do_use_last_record )`.
-		 * @todo (dev) Optimization: `$this->options['from']`: Enabled rules only.
 		 * @todo (dev) Optimization: Meta query: `_alg_wc_order_status_change_history` not empty (only if `'do_nothing' === $this->on_no_history()`)?
 		 * @todo (dev) Log: Add more info.
 		 * @todo (desc) Use `alg_wc_order_status_rules_process_rules_time_run`.
@@ -642,16 +738,17 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 
 			$this->init_options();
 
-			if ( ! empty( $this->options['from'] ) ) {
+			$counter  = 0;
+			$statuses = $this->get_statuses_to_process();
+			if ( ! empty( $statuses ) ) {
 				$max_orders = get_option( 'alg_wc_order_status_rules_wc_get_orders_max_orders', -1 );
-				$counter    = 0;
 				$user_args  = get_option( 'alg_wc_order_status_rules_wc_get_orders_args', array() );
 				$orders     = wc_get_orders(
 					apply_filters(
 						'alg_wc_order_status_rules_wc_get_orders_args',
 						array(
 							'limit'   => -1,
-							'status'  => $this->options['from'],
+							'status'  => $statuses,
 							'return'  => 'ids',
 							'orderby' => ( $user_args['orderby'] ?? 'date' ),
 							'order'   => ( $user_args['order'] ?? 'DESC' ),
@@ -668,30 +765,171 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 						}
 						break;
 					}
-					if ( $this->process_rules_for_order( $order_id ) ) {
-						++$counter;
+					try {
+						if ( $this->process_rules_for_order( $order_id ) ) {
+							++$counter;
+						}
+					} catch ( \Throwable $e ) {
+						// One broken order must not stop the others.
+						$this->add_to_log(
+							sprintf(
+								/* Translators: %1$s: Order ID, %2$s: Error message. */
+								__( 'Process rules: Order #%1$s: Error: %2$s', 'order-status-rules-for-woocommerce' ),
+								$order_id,
+								$e->getMessage()
+							)
+						);
 					}
 				}
 			}
+
+			update_option(
+				'alg_wc_order_status_rules_last_run',
+				array(
+					'time'    => time(),
+					'changed' => $counter,
+				),
+				false
+			);
 
 			if ( $this->do_debug() ) {
 				$this->add_to_log( __( 'Process rules: Finished', 'order-status-rules-for-woocommerce' ) );
 			}
 
-			if ( isset( $_REQUEST['alg_wc_order_status_rules_process_rules_redirect'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				wp_redirect( sanitize_url( wp_unslash( $_REQUEST['alg_wc_order_status_rules_process_rules_redirect'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
-				exit;
-			}
-
 			if ( $do_die ) {
 				die();
 			}
+
+			return $counter;
+		}
+
+		/**
+		 * Get statuses to process: "Status from" of the enabled rules.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return array
+		 */
+		public function get_statuses_to_process() {
+			$statuses = array();
+			foreach ( $this->options['from'] as $rule_id => $from ) {
+				if ( 'yes' === ( $this->options['enabled'][ $rule_id ] ?? 'no' ) ) {
+					$statuses = array_merge( $statuses, $this->get_rule_from( $rule_id ) );
+				}
+			}
+			return array_values( array_unique( $statuses ) );
+		}
+
+		/**
+		 * Get "Status from" of a rule.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param int $rule_id Rule ID.
+		 *
+		 * @return array
+		 */
+		public function get_rule_from( $rule_id ) {
+			return apply_filters( 'alg_wc_order_status_rules_rule_from', array( $this->options['from'][ $rule_id ] ), $rule_id );
+		}
+
+		/**
+		 * Get "Status from" to compare an order with.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param int    $rule_id      Rule ID.
+		 * @param string $order_status Order status, no prefix.
+		 *
+		 * @return string
+		 */
+		public function get_rule_from_for_order( $rule_id, $order_status ) {
+			return (
+				in_array( 'wc-' . $order_status, $this->get_rule_from( $rule_id ), true ) ?
+				'wc-' . $order_status :
+				$this->options['from'][ $rule_id ]
+			);
+		}
+
+		/**
+		 * Get seconds left until a rule changes an order.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param int   $rule_id      Rule ID.
+		 * @param array $args         Arguments: `order`, `order_status`, `last_record`, `from`.
+		 * @param int   $current_time Current time.
+		 *
+		 * @return int
+		 */
+		public function get_rule_time_remaining( $rule_id, $args, $current_time = 0 ) {
+			$current_time = ( $current_time ? $current_time : current_time( 'timestamp' ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+			$unit         = ( $this->options['time_trigger_units'][ $rule_id ] ?? 'hour' );
+			return apply_filters(
+				'alg_wc_order_status_rules_rule_time_remaining',
+				$this->get_time_remaining(
+					$args['last_record']['time'],
+					(int) $this->options['time_triggers'][ $rule_id ] * $this->get_trigger_unit_step( $unit ),
+					( $this->options['skip_days'][ $rule_id ] ?? false ),
+					( $this->options['skip_dates'][ $rule_id ] ?? false ),
+					$current_time
+				),
+				$rule_id,
+				$args,
+				$current_time,
+				$this
+			);
+		}
+
+		/**
+		 * Get arguments to check the rules for an order.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param WC_Order $order          Order object.
+		 * @param array    $status_history Status change history.
+		 *
+		 * @return array
+		 */
+		public function get_rule_args( $order, $status_history ) {
+			$last_record = end( $status_history );
+			$status      = $order->get_status();
+			if ( $last_record['to'] !== $status && $this->do_use_last_record ) {
+				$last_record['to'] = $status;
+			}
+			return array(
+				'order_status' => $status,
+				'order'        => $order,
+				'last_record'  => $last_record,
+			);
+		}
+
+		/**
+		 * Does the status exist? WooCommerce moves an order to "Pending payment" when its new status does not exist.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @param string $status Status, with the prefix.
+		 *
+		 * @return bool
+		 */
+		public function is_existing_status( $status ) {
+			return (
+				array_key_exists( $status, wc_get_order_statuses() ) ||
+				( function_exists( 'wcs_get_subscription_statuses' ) && array_key_exists( $status, wcs_get_subscription_statuses() ) )
+			);
 		}
 
 		/**
 		 * Process rules for order.
 		 *
-		 * @version 3.8.0
+		 * @version 4.0.0
 		 * @since   2.2.0
 		 *
 		 * @param int $order_id Order ID.
@@ -730,28 +968,34 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 					return false;
 				}
 
-				$status_history      = array_reverse( $status_history, true );
-				$last_record         = current( $status_history );
-				$args                = array(
-					'order_status' => $order->get_status(),
-					'order'        => $order,
-				);
-				$last_record['to']   = ( $last_record['to'] !== $args['order_status'] && $this->do_use_last_record ? $args['order_status'] : $last_record['to'] );
-				$args['last_record'] = $last_record;
+				$args = $this->get_rule_args( $order, $status_history );
 
 				// Rules loop (stops after first applied rule).
 				foreach ( $this->options['from'] as $rule_id => $from ) {
+					$from         = $this->get_rule_from_for_order( $rule_id, $args['order_status'] );
 					$args['from'] = $from;
-					$unit         = ( $this->options['time_trigger_units'][ $rule_id ] ?? 'hour' );
-					$step         = $this->get_trigger_unit_step( $unit );
-					$skip_days    = ( $this->options['skip_days'][ $rule_id ] ?? false );
-					$skip_dates   = ( $this->options['skip_dates'][ $rule_id ] ?? false );
 
 					// Apply the rule.
 					if (
 						$this->do_apply_rule( $rule_id, $args ) &&
-						( $this->get_time_remaining( $last_record['time'], (int) $this->options['time_triggers'][ $rule_id ] * $step, $skip_days, $skip_dates ) <= 0 )
+						$this->get_rule_time_remaining( $rule_id, $args ) <= 0
 					) {
+						// "Status to" was deleted.
+						if ( ! $this->is_existing_status( $this->options['to'][ $rule_id ] ) ) {
+							if ( $this->do_debug() ) {
+								$this->add_to_log(
+									sprintf(
+										/* Translators: %1$s: Order ID, %2$s: Order status, %3$s: Rule ID. */
+										__( 'Process rules: Order #%1$s: Status %2$s of rule #%3$s does not exist', 'order-status-rules-for-woocommerce' ),
+										$order_id,
+										$this->options['to'][ $rule_id ],
+										$rule_id
+									)
+								);
+							}
+							continue;
+						}
+
 						// Custom actions.
 						do_action( 'alg_wc_order_status_rules_before_rule_applied', $order, $rule_id, $args, $this );
 

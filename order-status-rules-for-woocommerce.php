@@ -3,11 +3,11 @@
  * Plugin Name: Scheduled & Automatic Order Status Controller for WooCommerce
  * Plugin URI: https://wpfactory.com/item/order-status-rules-for-woocommerce/
  * Description: Automate WooCommerce order statuses. Beautifully.
- * Version: 3.9.6
+ * Version: 4.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires PHP: 7.4
- * Requires at least: 4.8
+ * Requires at least: 5.3
  * Text Domain: order-status-rules-for-woocommerce
  * Domain Path: /langs
  * WC tested up to: 11.3
@@ -49,7 +49,7 @@ if ( 'order-status-rules-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * ALG_WC_ORDER_STATUS_RULES_VERSION.
  */
-defined( 'ALG_WC_ORDER_STATUS_RULES_VERSION' ) || define( 'ALG_WC_ORDER_STATUS_RULES_VERSION', '3.9.6' );
+defined( 'ALG_WC_ORDER_STATUS_RULES_VERSION' ) || define( 'ALG_WC_ORDER_STATUS_RULES_VERSION', '4.0.0' );
 
 /**
  * ALG_WC_ORDER_STATUS_RULES_FILE.

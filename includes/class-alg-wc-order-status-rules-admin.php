@@ -103,6 +103,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 		public function add_status_change_meta_box() {
 			$screen = get_option( 'alg_wc_order_status_rules_meta_box_screen', array( 'shop_order' ) );
 			if ( ! empty( $screen ) ) {
+				// High-Performance Order Storage (HPOS) has its own order pages.
+				if ( function_exists( 'wc_get_page_screen_id' ) ) {
+					$screen = array_values( array_unique( array_merge( $screen, array_filter( array_map( 'wc_get_page_screen_id', $screen ) ) ) ) );
+				}
 				add_meta_box(
 					'alg-wc-order-status-change-history',
 					__( 'Order Status History', 'order-status-rules-for-woocommerce' ),
@@ -117,18 +121,20 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 		/**
 		 * Create status change meta box.
 		 *
-		 * @version 3.8.0
+		 * @version 4.0.0
 		 * @since   1.0.0
+		 *
+		 * @param WP_Post|WC_Order $post_or_order Post, or order with HPOS.
 		 *
 		 * @todo (dev) Use `$this->get_core()->get_status_name()`.
 		 * @todo (desc) `( ! $is_status_match )`: Better desc.
 		 */
-		public function create_status_change_meta_box() {
-			$order_id       = get_the_ID();
+		public function create_status_change_meta_box( $post_or_order = null ) {
+			$order_id       = ( is_a( $post_or_order, 'WC_Abstract_Order' ) ? $post_or_order->get_id() : ( $post_or_order->ID ?? get_the_ID() ) );
 			$status_history = $this->get_core()->get_order_status_change_history( $order_id );
 
 			if ( empty( $status_history ) ) {
-				echo '<p><em>' . esc_html__( 'No data.', 'order-status-rules-for-woocommerce' ) . '</p></em>';
+				echo '<p><em>' . esc_html__( 'No data.', 'order-status-rules-for-woocommerce' ) . '</em></p>';
 			} else {
 				// Status history.
 				$date_format    = $this->get_core()->get_date_time_format();
@@ -153,34 +159,16 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 
 				// Scheduled status update.
 				$this->get_core()->init_options();
-				$order               = wc_get_order( $order_id );
-				$args                = array(
-					'order_status' => $order->get_status(),
-					'order'        => $order,
-				);
-				$is_status_match     = ( $last_record['to'] === $args['order_status'] );
-				$last_record['to']   = (
-					! $is_status_match && $this->get_core()->do_use_last_record ?
-					$args['order_status'] :
-					$last_record['to']
-				);
-				$args['last_record'] = $last_record;
-				$is_rule_applied     = false;
+				$order           = wc_get_order( $order_id );
+				$is_status_match = ( $last_record['to'] === $order->get_status() );
+				$args            = $this->get_core()->get_rule_args( $order, array_reverse( $status_history, true ) );
+				$is_rule_applied = false;
 				foreach ( $this->get_core()->options['from'] as $i => $from ) {
+					$from         = $this->get_core()->get_rule_from_for_order( $i, $args['order_status'] );
 					$args['from'] = $from;
-					if ( $this->get_core()->do_apply_rule( $i, $args ) ) {
-						$unit           = ( $this->get_core()->options['time_trigger_units'][ $i ] ?? 'hour' );
-						$step           = $this->get_core()->get_trigger_unit_step( $unit );
-						$skip_days      = ( $this->get_core()->options['skip_days'][ $i ] ?? false );
-						$skip_dates     = ( $this->get_core()->options['skip_dates'][ $i ] ?? false );
+					if ( $this->get_core()->do_apply_rule( $i, $args ) && $this->get_core()->is_existing_status( $this->get_core()->options['to'][ $i ] ) ) {
 						$current_time   = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
-						$time_remaining = $this->get_core()->get_time_remaining(
-							$last_record['time'],
-							$this->get_core()->options['time_triggers'][ $i ] * $step,
-							$skip_days,
-							$skip_dates,
-							$current_time
-						);
+						$time_remaining = $this->get_core()->get_rule_time_remaining( $i, $args, $current_time );
 						$to             = $this->get_core()->options['to'][ $i ];
 						$rule           = (
 							sprintf(
@@ -217,7 +205,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 								esc_html__( 'Current time is %s.', 'order-status-rules-for-woocommerce' ),
 								esc_html( date_i18n( $date_format, $current_time ) )
 							) .
-						'</p></em>';
+						'</em></p>';
 						$is_rule_applied = true;
 						break;
 					}
@@ -241,7 +229,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 					echo ' ' . sprintf(
 						/* Translators: %1$s: Option name, %2$s: Section link. */
 						wp_kses_post( __( 'To change this behaviour, please check the "%1$s" option in the %2$s section.', 'order-status-rules-for-woocommerce' ) ),
-						esc_html__( 'On non-matching order status', 'order-status-rules-for-woocommerce' ),
+						esc_html__( 'Non-matching order status', 'order-status-rules-for-woocommerce' ),
 						'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=alg_wc_order_status_rules&section=advanced' ) ) . '" target="_blank">' .
 							esc_html__( 'Advanced', 'order-status-rules-for-woocommerce' ) .
 						'</a>'

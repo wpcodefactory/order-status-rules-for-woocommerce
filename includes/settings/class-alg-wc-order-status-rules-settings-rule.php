@@ -44,6 +44,53 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_Rule' ) ) :
 		}
 
 		/**
+		 * Get missing "Status to": it was deleted after the rule was saved.
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return string
+		 */
+		public function get_missing_status_to() {
+			$to = get_option( 'alg_wc_order_status_rules_to', array() )[ $this->num ] ?? '';
+			return ( '' !== $to && ! alg_wc_order_status_rules()->core->is_existing_status( $to ) ? $to : '' );
+		}
+
+		/**
+		 * Get statuses for "Status to".
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return array
+		 */
+		public function get_statuses_to() {
+			$statuses = alg_wc_order_status_rules()->core->get_statuses();
+			$missing  = $this->get_missing_status_to();
+			if ( '' !== $missing ) {
+				// Without it the browser would show and save the first status of the list.
+				$statuses[ $missing ] = $missing;
+			}
+			return $statuses;
+		}
+
+		/**
+		 * Get text about missing "Status to".
+		 *
+		 * @version 4.0.0
+		 * @since   4.0.0
+		 *
+		 * @return string
+		 */
+		public function get_missing_status_desc() {
+			return (
+				'' !== $this->get_missing_status_to() ?
+				'<strong class="alg-wc-osr-missing">' . __( 'This status no longer exists, so the rule does not run. Please choose another status.', 'order-status-rules-for-woocommerce' ) . '</strong>' :
+				''
+			);
+		}
+
+		/**
 		 * Get settings.
 		 *
 		 * @version 3.9.6
@@ -105,9 +152,10 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_Rule' ) ) :
 						'title'   => __( 'Status to', 'order-status-rules-for-woocommerce' ),
 						'id'      => "alg_wc_order_status_rules_to[{$i}]",
 						'default' => 'wc-cancelled',
+						'desc'    => $this->get_missing_status_desc(),
 						'type'    => 'select',
 						'class'   => 'wc-enhanced-select',
-						'options' => alg_wc_order_status_rules()->core->get_statuses(),
+						'options' => $this->get_statuses_to(),
 					),
 					array(
 						'title'   => __( 'Admin title', 'order-status-rules-for-woocommerce' ) . ' (' . __( 'optional', 'order-status-rules-for-woocommerce' ) . ')',
@@ -118,6 +166,20 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_Rule' ) ) :
 					array(
 						'type' => 'sectionend',
 						'id'   => "alg_wc_order_status_rules_options_{$i}",
+					),
+				)
+			);
+
+			// Preview.
+			array_splice(
+				$settings,
+				-1,
+				0,
+				array(
+					array(
+						'title'   => __( 'Matching orders', 'order-status-rules-for-woocommerce' ),
+						'type'    => 'alg_wc_order_status_rules_preview',
+						'rule_id' => $i,
 					),
 				)
 			);

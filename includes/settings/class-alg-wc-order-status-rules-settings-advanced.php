@@ -159,6 +159,22 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_Advanced' ) ) :
 					'type'    => 'text',
 				),
 				array(
+					'title'    => __( 'Improved matching', 'order-status-rules-for-woocommerce' ),
+					'desc'     => __( 'Enable', 'order-status-rules-for-woocommerce' ),
+					'desc_tip' => (
+						__( 'Coupon codes and emails match in small and capital letters, and spaces in "Meta value" lists are ignored.', 'order-status-rules-for-woocommerce' ) . '<br>' .
+						sprintf(
+							/* Translators: %s: Example. */
+							__( 'Emails can be a whole domain: %s.', 'order-status-rules-for-woocommerce' ),
+							'<code>*@example.com</code>'
+						) . '<br>' .
+						__( 'Time of unpaid orders is counted from the day of the order, even if you edit the order later.', 'order-status-rules-for-woocommerce' )
+					),
+					'id'       => 'alg_wc_order_status_rules_improved_matching',
+					'default'  => 'no',
+					'type'     => 'checkbox',
+				),
+				array(
 					'title'    => __( 'Disabled conditions', 'order-status-rules-for-woocommerce' ),
 					'desc_tip' => __( 'Removes the selected conditions from each rule\'s settings.', 'order-status-rules-for-woocommerce' ),
 					'desc'     => $this->get_select_all_buttons(),
@@ -300,7 +316,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Settings_Advanced' ) ) :
 						sprintf(
 							/* Translators: %s: Tool link. */
 							__( 'Also you can use our %s tool manually.', 'order-status-rules-for-woocommerce' ),
-							'<a target="_blank" href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_order_status_rules&section' ) . '">' .
+							'<a target="_blank" href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_wc_order_status_rules&section=tools' ) . '">' .
 								__( 'Run all rules now', 'order-status-rules-for-woocommerce' ) .
 							'</a>'
 						) .
