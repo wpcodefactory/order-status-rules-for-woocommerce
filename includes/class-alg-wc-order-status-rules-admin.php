@@ -121,7 +121,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 		/**
 		 * Create status change meta box.
 		 *
-		 * @version 4.0.0
+		 * @version 4.0.1
 		 * @since   1.0.0
 		 *
 		 * @param WP_Post|WC_Order $post_or_order Post, or order with HPOS.
@@ -162,55 +162,51 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin' ) ) :
 				$order           = wc_get_order( $order_id );
 				$is_status_match = ( $last_record['to'] === $order->get_status() );
 				$args            = $this->get_core()->get_rule_args( $order, array_reverse( $status_history, true ) );
-				$is_rule_applied = false;
-				foreach ( $this->get_core()->options['from'] as $i => $from ) {
-					$from         = $this->get_core()->get_rule_from_for_order( $i, $args['order_status'] );
-					$args['from'] = $from;
-					if ( $this->get_core()->do_apply_rule( $i, $args ) && $this->get_core()->is_existing_status( $this->get_core()->options['to'][ $i ] ) ) {
-						$current_time   = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
-						$time_remaining = $this->get_core()->get_rule_time_remaining( $i, $args, $current_time );
-						$to             = $this->get_core()->options['to'][ $i ];
-						$rule           = (
-							sprintf(
-								/* Translators: %s: Rule ID. */
-								__( 'Rule #%s', 'order-status-rules-for-woocommerce' ),
-								$i
-							) .
+				$current_time    = current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+				$next_rule       = $this->get_core()->get_next_rule( $args, $current_time );
+				if ( $next_rule ) {
+					$i              = $next_rule['rule_id'];
+					$time_remaining = $next_rule['left'];
+					$from           = $this->get_core()->get_rule_from_for_order( $i, $args['order_status'] );
+					$to             = $this->get_core()->options['to'][ $i ];
+					$rule           = (
+						sprintf(
+							/* Translators: %s: Rule ID. */
+							__( 'Rule #%s', 'order-status-rules-for-woocommerce' ),
+							$i
+						) .
+						(
+							! empty( $this->get_core()->options['titles'][ $i ] ) ?
+							': ' . $this->get_core()->options['titles'][ $i ] :
+							''
+						)
+					);
+					echo '<p><em>' .
+						sprintf(
+							/* Translators: %1$s: Status name, %2$s: Status name, %3$s: Rule name, %4$s: Date and time, %5$s: Time difference text. */
+							wp_kses_post( __( 'Status scheduled to be updated from %1$s to %2$s (%3$s) on %4$s (i.e., %5$s).', 'order-status-rules-for-woocommerce' ) ),
+							'<code>' . esc_html( $status[ $from ] ?? $from ) . '</code>',
+							'<code>' . esc_html( $status[ $to ] ?? $to ) . '</code>',
+							esc_html( $rule ),
+							esc_html( date_i18n( $date_format, $current_time + $time_remaining ) ),
 							(
-								! empty( $this->get_core()->options['titles'][ $i ] ) ?
-								': ' . $this->get_core()->options['titles'][ $i ] :
-								''
+								$time_remaining > 0 ?
+								sprintf(
+									/* Translators: %s: Time difference. */
+									esc_html__( 'in %s', 'order-status-rules-for-woocommerce' ),
+									esc_html( human_time_diff( $current_time - $time_remaining, $current_time ) )
+								) :
+								esc_html__( 'now', 'order-status-rules-for-woocommerce' )
 							)
-						);
-						echo '<p><em>' .
-							sprintf(
-								/* Translators: %1$s: Status name, %2$s: Status name, %3$s: Rule name, %4$s: Date and time, %5$s: Time difference text. */
-								wp_kses_post( __( 'Status scheduled to be updated from %1$s to %2$s (%3$s) on %4$s (i.e., %5$s).', 'order-status-rules-for-woocommerce' ) ),
-								'<code>' . esc_html( $status[ $from ] ?? $from ) . '</code>',
-								'<code>' . esc_html( $status[ $to ] ?? $to ) . '</code>',
-								esc_html( $rule ),
-								esc_html( date_i18n( $date_format, $current_time + $time_remaining ) ),
-								(
-									$time_remaining > 0 ?
-									sprintf(
-										/* Translators: %s: Time difference. */
-										esc_html__( 'in %s', 'order-status-rules-for-woocommerce' ),
-										esc_html( human_time_diff( $current_time - $time_remaining, $current_time ) )
-									) :
-									esc_html__( 'now', 'order-status-rules-for-woocommerce' )
-								)
-							) . ' ' .
-							sprintf(
-								/* Translators: %s: Date and time. */
-								esc_html__( 'Current time is %s.', 'order-status-rules-for-woocommerce' ),
-								esc_html( date_i18n( $date_format, $current_time ) )
-							) .
-						'</em></p>';
-						$is_rule_applied = true;
-						break;
-					}
+						) . ' ' .
+						sprintf(
+							/* Translators: %s: Date and time. */
+							esc_html__( 'Current time is %s.', 'order-status-rules-for-woocommerce' ),
+							esc_html( date_i18n( $date_format, $current_time ) )
+						) .
+					'</em></p>';
 				}
-				if ( ! $is_rule_applied ) {
+				if ( ! $next_rule ) {
 					echo '<p><em>' .
 						esc_html__( 'No order status rules are scheduled to be applied for the current order.', 'order-status-rules-for-woocommerce' ) .
 					'</em></p>';

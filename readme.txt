@@ -4,7 +4,7 @@ Tags: woocommerce, order status, order, status, ecommerce
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -85,6 +85,12 @@ Yes. Set "Status from" to "Pending payment", "Status to" to "Cancelled", and cho
 Coupon codes and emails match in small and capital letters, you can use a whole email domain (`*@example.com`), and the time of unpaid orders is counted from the day of the order. It is on for new stores. If you update from an older version, it is off until you turn it on in "Advanced".
 
 == Changelog ==
+
+= 4.0.1 - 29/12/2026 =
+* Fix - "Order Status History" and "Matching orders" now show the rule that changes the order next, when more than one rule matches the order.
+* Fix - "Matching orders" - The number of orders that would change on the next run no longer includes orders that another rule changes first.
+* Fix - "Matching orders" - No orders are listed for a rule that can not run.
+* Fix - Pro - Rules by a date - A warning is now shown if "Field name" is empty.
 
 = 4.0.0 - 28/12/2026 =
 * Fix - Rules processing via URL - An empty secret no longer runs the rules, and the redirect needs the right secret.

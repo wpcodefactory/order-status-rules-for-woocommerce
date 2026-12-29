@@ -115,6 +115,20 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 		}
 
 		/**
+		 * Get the reason why a rule can never run.
+		 *
+		 * @version 4.0.1
+		 * @since   4.0.1
+		 *
+		 * @param int $rule_id Rule ID.
+		 *
+		 * @return string Empty string: no problem.
+		 */
+		public function get_rule_problem( $rule_id ) {
+			return apply_filters( 'alg_wc_order_status_rules_rule_problem', '', $rule_id );
+		}
+
+		/**
 		 * Get warnings about the background runs.
 		 *
 		 * @version 4.0.0
@@ -164,7 +178,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 		/**
 		 * Output rules overview.
 		 *
-		 * @version 4.0.0
+		 * @version 4.0.1
 		 * @since   4.0.0
 		 *
 		 * @param array $field Field.
@@ -216,7 +230,13 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 											<strong class="alg-wc-osr-missing"><?php esc_html_e( 'This status no longer exists, so the rule does not run.', 'order-status-rules-for-woocommerce' ); ?></strong>
 										<?php endif; ?>
 									</td>
-									<td data-title="<?php esc_attr_e( 'When', 'order-status-rules-for-woocommerce' ); ?>"><?php echo esc_html( $this->get_wait_text( $i ) ); ?></td>
+									<td data-title="<?php esc_attr_e( 'When', 'order-status-rules-for-woocommerce' ); ?>">
+										<?php if ( '' !== $this->get_rule_problem( $i ) ) : ?>
+											<strong class="alg-wc-osr-missing"><?php echo esc_html( $this->get_rule_problem( $i ) ); ?></strong>
+										<?php else : ?>
+											<?php echo esc_html( $this->get_wait_text( $i ) ); ?>
+										<?php endif; ?>
+									</td>
 								<?php else : ?>
 									<td colspan="3"><?php esc_html_e( 'Not set up yet', 'order-status-rules-for-woocommerce' ); ?></td>
 								<?php endif; ?>
@@ -302,7 +322,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 		/**
 		 * Get orders that a rule matches.
 		 *
-		 * @version 4.0.0
+		 * @version 4.0.1
 		 * @since   4.0.0
 		 *
 		 * @param int $rule_id Rule ID.
@@ -347,26 +367,12 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 				if ( ! $core->do_apply_rule( $rule_id, $args ) ) {
 					continue;
 				}
-				$left       = $core->get_rule_time_remaining( $rule_id, $args );
-				$other_rule = 0;
-				foreach ( array_keys( $core->options['from'] ) as $other_id ) {
-					if ( $other_id >= $rule_id ) {
-						break;
-					}
-					$args['from'] = $core->get_rule_from_for_order( $other_id, $args['order_status'] );
-					if (
-						$core->do_apply_rule( $other_id, $args ) &&
-						$core->is_existing_status( $core->options['to'][ $other_id ] ) &&
-						$core->get_rule_time_remaining( $other_id, $args ) <= max( 0, $left )
-					) {
-						$other_rule = $other_id;
-						break;
-					}
-				}
+				$left      = $core->get_rule_time_remaining( $rule_id, $args );
+				$next_rule = $core->get_next_rule( $args );
 				$result['orders'][] = array(
 					'order'      => $order,
 					'left'       => $left,
-					'other_rule' => $other_rule,
+					'other_rule' => ( $next_rule && (int) $rule_id !== (int) $next_rule['rule_id'] ? $next_rule['rule_id'] : 0 ),
 				);
 			}
 			$core->options['enabled'] = $enabled;
@@ -383,7 +389,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 		/**
 		 * Get preview HTML.
 		 *
-		 * @version 4.0.0
+		 * @version 4.0.1
 		 * @since   4.0.0
 		 *
 		 * @param int $rule_id Rule ID.
@@ -398,7 +404,11 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 			$core = $this->get_core();
 			$html = '';
 			if ( ! $core->is_existing_status( $core->options['to'][ $rule_id ] ) ) {
-				$html .= '<p class="alg-wc-osr-warning">' . esc_html__( 'The "Status to" of this rule no longer exists, so the rule does not run. Please choose another status.', 'order-status-rules-for-woocommerce' ) . '</p>';
+				return '<p class="alg-wc-osr-warning">' . esc_html__( 'The "Status to" of this rule no longer exists, so the rule does not run. Please choose another status.', 'order-status-rules-for-woocommerce' ) . '</p>';
+			}
+			$problem = $this->get_rule_problem( $rule_id );
+			if ( '' !== $problem ) {
+				return '<p class="alg-wc-osr-warning">' . esc_html( $problem ) . '</p>';
 			}
 
 			$total = count( $result['orders'] );
@@ -406,7 +416,7 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Admin_Rules' ) ) :
 				array_filter(
 					$result['orders'],
 					function ( $row ) {
-						return ( $row['left'] <= 0 );
+						return ( $row['left'] <= 0 && ! $row['other_rule'] );
 					}
 				)
 			);

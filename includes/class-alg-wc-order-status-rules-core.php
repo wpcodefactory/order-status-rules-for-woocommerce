@@ -886,6 +886,37 @@ if ( ! class_exists( 'Alg_WC_Order_Status_Rules_Core' ) ) :
 		}
 
 		/**
+		 * Get the rule that changes an order next.
+		 *
+		 * The rule with the shortest time left. If more rules are due (or have the same time left), then the first of them, as in `process_rules_for_order()`.
+		 *
+		 * @version 4.0.1
+		 * @since   4.0.1
+		 *
+		 * @param array $args         Arguments, see `get_rule_args()`.
+		 * @param int   $current_time Current time.
+		 *
+		 * @return array|false Keys: `rule_id`, `left` (seconds). False if no rule matches.
+		 */
+		public function get_next_rule( $args, $current_time = 0 ) {
+			$next = false;
+			foreach ( array_keys( $this->options['from'] ) as $rule_id ) {
+				$args['from'] = $this->get_rule_from_for_order( $rule_id, $args['order_status'] );
+				if ( ! $this->do_apply_rule( $rule_id, $args ) || ! $this->is_existing_status( $this->options['to'][ $rule_id ] ) ) {
+					continue;
+				}
+				$left = $this->get_rule_time_remaining( $rule_id, $args, $current_time );
+				if ( false === $next || max( 0, $left ) < max( 0, $next['left'] ) ) {
+					$next = array(
+						'rule_id' => $rule_id,
+						'left'    => $left,
+					);
+				}
+			}
+			return $next;
+		}
+
+		/**
 		 * Get arguments to check the rules for an order.
 		 *
 		 * @version 4.0.0
